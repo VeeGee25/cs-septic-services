@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   title: "CS Septic & Services | Septic Repair & Installation in South Carolina",
   description:
     "CS Septic & Services provides septic repair, new septic systems, drain fields, aerobic systems, pumps, lift stations, risers and lids across South Carolina.",
+  // NOT FOR LAUNCH: keeps the trial site out of search engines (see also the
+  // X-Robots-Tag header in next.config.ts). Remove both when going live.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

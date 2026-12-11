@@ -34,7 +34,48 @@ export const IMAGES = {
  *   drain: { src: "/images/services/drain-field.jpg", width: 1600, height: 1200,
  *            alt: "Crew laying gravel and pipe in a new drain field trench" },
  */
-export const SERVICE_PHOTOS: Partial<Record<ServiceIconName, Photo>> = {};
+export const SERVICE_PHOTOS: Partial<Record<ServiceIconName, Photo>> = {
+  repair: {
+    src: "/images/services/septic-repair.jpg",
+    width: 4240,
+    height: 2832,
+    alt: "Track loader pouring concrete into a backyard trench while a worker guides it with a shovel",
+  },
+  newSystem: {
+    src: "/images/services/new-septic-system.jpg",
+    width: 6000,
+    height: 3985,
+    alt: "Mini excavator and tracked dumper beside a freshly dug excavation in a residential garden",
+  },
+  // Only 848 × 300 — replace with a larger photo (≥ 1600px wide) when available.
+  drain: {
+    src: "/images/services/drain-field.png",
+    width: 848,
+    height: 300,
+    alt: "New drain field under construction: rows of perforated pipe laid on gravel beds in an excavated trench",
+  },
+  // Only 739 × 415 — replace with a larger photo (≥ 1600px wide) when available.
+  aerobic: {
+    src: "/images/services/aerobic-system.jpg",
+    width: 739,
+    height: 415,
+    alt: "Aerobic treatment tanks being installed, with green access risers and connecting pipes in freshly dug soil",
+  },
+  // Only 500 × 375 — replace with a larger photo (≥ 1600px wide) when available.
+  pump: {
+    src: "/images/services/pump-station.jpg",
+    width: 500,
+    height: 375,
+    alt: "Concrete pump station chamber with a metal access hatch and vent pipe on a grassy lot",
+  },
+  // 1080 × 607 — fine on desktop; a larger photo would be sharper on phones.
+  lid: {
+    src: "/images/services/risers-lids.jpg",
+    width: 1080,
+    height: 607,
+    alt: "Green septic access lids on concrete risers set into a lawn, beside a white inspection pipe",
+  },
+};
 
 /**
  * Logo artwork (transparent PNGs, 720 × 343). `width`/`height` are the largest

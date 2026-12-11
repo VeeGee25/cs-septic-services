@@ -58,6 +58,7 @@ export function Header() {
   const isActive = (link: (typeof NAV_LINKS)[number]) => !!link.section && link.section === activeSection;
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const headerHidden = scrollingDown && !menuOpen;
 
   // Close the mobile menu on Escape or a click outside the header.
   useEffect(() => {
@@ -81,7 +82,7 @@ export function Header() {
         "sticky top-0 z-50 h-(--header-h) border-b border-concrete bg-white transition-[box-shadow,translate] duration-300 ease-brand",
         (scrolled || menuOpen) && "shadow-[0_6px_20px_-12px_rgb(24_24_24/0.25)]",
         // never hidden on desktop, or while the mobile menu is open
-        scrollingDown && !menuOpen && "max-desk:-translate-y-full max-desk:shadow-none",
+        headerHidden && "max-desk:-translate-y-full max-desk:shadow-none",
       )}
     >
       <div className="shell flex h-full items-center gap-3 sm:gap-5 desk:gap-8">

@@ -31,10 +31,7 @@ export function ServicesGrid() {
 
   return (
     <>
-      <ul
-        id={listId}
-        className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 desk:mt-14 desk:grid-cols-3"
-      >
+      <ul id={listId} className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 desk:mt-14 desk:grid-cols-3">
         {SERVICES.map((service, i) => {
           const extra = i >= MOBILE_VISIBLE;
           return (

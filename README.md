@@ -52,7 +52,7 @@ Charcoal black + industrial orange, roughly 65% neutral / 25% charcoal / 10% ora
 |---|---|
 | Hero | `public/images/SC Truck.jpg` (company photo) |
 | About | `public/images/about-crew-excavation.jpg` |
-| Service cards | none yet — add to `SERVICE_PHOTOS` in `src/lib/images.ts` |
+| Service cards | Septic Repair: `public/images/services/septic-repair.jpg`; New Septic Systems: `public/images/services/new-septic-system.jpg`; Drain Fields: `public/images/services/drain-field.png` (low-res, 848 × 300); Aerobic Systems: `public/images/services/aerobic-system.jpg` (low-res, 739 × 415); Pumps & Lift Stations: `public/images/services/pump-station.jpg` (low-res, 500 × 375); Risers & Lids: `public/images/services/risers-lids.jpg` (1080 × 607); others — add to `SERVICE_PHOTOS` in `src/lib/images.ts` |
 
 The About photo shows other companies' branding (equipment, vests); replace it with a CS crew photo when available. Until a service has
 a photo, its card shows a blueprint-grid panel with the service's line drawing.
