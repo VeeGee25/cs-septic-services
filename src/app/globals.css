@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CS Septic & Services design system: charcoal black + industrial orange.
+
+   Every colour, font, size, radius and easing used on the site is defined
+   here as a token, so a rebrand is a single-file change. Tailwind turns each
+   token into utilities: bg-ink, text-accent, border-concrete, font-display,
+   text-h2, rounded-card, ease-brand, desk:grid-cols-3 …
+
+   Colour budget: roughly 65% white/neutral, 25% charcoal, 10% orange.
+   Orange is reserved for primary actions, active states and small markers.
+   ========================================================================== */
+@theme {
+  --color-*: initial; /* only the palette below — no stray Tailwind defaults */
+
+  /* Brand */
+  --color-ink: #181818;           /* Primary — nav text, headings, dark sections */
+  --color-ink-2: #333333;         /* Secondary — dark surfaces, dividers on dark */
+  --color-accent: #c2410c;        /* Industrial orange — primary CTAs, active states */
+  --color-accent-hover: #9a3412;  /* Orange hover / pressed */
+  --color-accent-soft: #fff7ed;   /* Subtle orange tint for highlights */
+  --color-accent-bright: #f97316; /* Orange text on charcoal only (6.3:1 on ink) — hero highlights */
+
+  /* Neutrals */
+  --color-muted: #525252;         /* Supporting text on light surfaces (7.8:1 on white) */
+  --color-concrete: #e7e5e4;      /* Borders and dividers */
+  --color-stone: #f5f5f4;         /* Alternate section background */
+  --color-paper: #fafaf9;         /* Main page background */
+  --color-white: #ffffff;         /* Cards, text on dark */
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Functional */
+  --color-mist: #a8a29e;          /* Supporting text on charcoal */
+  --color-steel: #8a847f;         /* Form control borders — ≥3:1 on white (WCAG 1.4.11) */
+  --color-danger: #b42318;        /* Validation errors */
+  --color-gold: #f5b301;          /* Review stars only */
+
+  /* Breakpoints: sm (640, Tailwind default) = tablet, desk = desktop nav + multi-column layouts */
+  --breakpoint-desk: 60.0625rem; /* 961px */
+  --breakpoint-wide: 73.8125rem; /* 1181px */
+
+  /* Radii — square-shouldered and industrial; nothing pill-shaped */
+  --radius-control: 4px;  /* inputs */
+  --radius-button: 6px;
+  --radius-card: 8px;
+
+  /* Motion — UI transitions run 150–300ms on this curve */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Fluid type scale (Barlow Condensed for display, Inter for everything else).
+     Use as text-display, text-h2, text-h3, text-lead. */
+  --text-display: clamp(2.75rem, 1.55rem + 4.9vw, 5.25rem);
+  --text-display--line-height: 0.95;
+  --text-h2: clamp(2.125rem, 1.55rem + 2.2vw, 3.375rem);
+  --text-h2--line-height: 1.02;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.45vw, 1.625rem);
+  --text-h3--line-height: 1.1;
+  --text-lead: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.55;
+}
+
+/* Fonts come from next/font (see src/app/layout.tsx) */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+:root {
+  /* Side padding: 20px phones, 32px tablets, 48px desktop, 64px wide desktop */
+  --gutter: 20px;
+  --topbar-h: 40px;
+  --header-h: 64px;
+  /* How far the booking bar reaches into the hero above and the trust bar below */
+  --booking-overlap: 32px;
+  /* Keyboard focus ring colour; dark regions switch it to white (.on-dark) */
+  --focus-ring: var(--color-accent);
+}
+@media (min-width: 40rem) {
+  :root { --gutter: 32px; --header-h: 72px; }
+}
+@media (min-width: 60.0625rem) {
+  :root { --gutter: 48px; --header-h: 80px; --booking-overlap: 48px; }
+}
+@media (min-width: 90rem) {
+  :root { --gutter: 64px; }
+}
+
+/* Page-width wrapper: 1280px content + side gutters */
+@utility shell {
+  width: 100%;
+  max-width: calc(1280px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Vertical rhythm for full-width sections: 56 / 80 / 112px */
+@utility section-y {
+  padding-block: 56px;
+  @media (min-width: 40rem) { padding-block: 80px; }
+  @media (min-width: 60.0625rem) { padding-block: 112px; }
+}
+
+/* Hero fills what the info bar and header leave of the first screen. svh = height
+   with mobile browser bars visible (no jump while scrolling); vh is the fallback. */
+@utility min-h-hero {
+  min-height: calc(100vh - var(--topbar-h) - var(--header-h));
+  min-height: calc(100svh - var(--topbar-h) - var(--header-h));
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-muted);
+    /* clip (not hidden) prevents sideways scroll without breaking position: sticky */
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Dark (charcoal) regions: white focus ring and dark native controls */
+  .on-dark {
+    --focus-ring: var(--color-white);
+    color-scheme: dark;
+  }
+  /* A light card inside a dark region switches back */
+  .on-light {
+    --focus-ring: var(--color-accent);
+    color-scheme: light;
+  }
+
+  /* Custom chevron for the native <select> */
+  .select-chevron {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181818' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+  }
+
+  /* Blueprint grid behind service-card artwork (shown until a photo is supplied) */
+  .blueprint {
+    background-color: var(--color-stone);
+    background-image:
+      linear-gradient(var(--color-concrete) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-concrete) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+}
+
+/* Fade-in as content enters the screen (driven by RevealOnScroll.tsx).
+   Elements marked data-reveal are visible by default; the script only adds
+   .reveal-pending to ones that start below the fold, then removes it when they
+   scroll into view. No JavaScript, reduced motion or print = always visible. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 600ms var(--ease-brand) var(--reveal-delay, 0ms),
+      translate 600ms var(--ease-brand) var(--reveal-delay, 0ms);
+  }
+  [data-reveal].reveal-pending {
+    opacity: 0;
+    translate: 0 24px;
+    transition: none;
+  }
+}
+
+/* Process steps light up in turn, looping: each step gets a 5s window in which its
+   number is orange and the line above it fills left to right. Written for 3 steps
+   (15s cycle; each window = 33.33%) — adjust the duration and percentages if the
+   number of steps changes. Before its first window a step shows its normal state
+   (animation-fill-mode: none). Off under reduced motion: steps stay static. */
+@media (prefers-reduced-motion: no-preference) {
+  .process-step .process-line {
+    animation: process-line-fill 15000ms linear infinite;
+    animation-delay: calc(var(--step, 0) * 5000ms);
+  }
+  .process-step .process-number {
+    animation: process-number-glow 15000ms linear infinite;
+    animation-delay: calc(var(--step, 0) * 5000ms);
+  }
+}
+
+@keyframes process-line-fill {
+  0% { scale: 0 1; }
+  33.33% { scale: 1 1; }
+  33.34%, 100% { scale: 0 1; }
+}
+
+@keyframes process-number-glow {
+  0%, 33.33% { color: var(--color-accent); }
+  33.34%, 100% { color: var(--color-ink); }
+}
+
+/* Service cards revealed by “View all services” on phones */
+@keyframes service-in {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
